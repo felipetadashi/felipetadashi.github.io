@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.felipeyoshida.com/sitemap.xml
+Sitemap: https://felipetadashi.github.io/sitemap.xml
