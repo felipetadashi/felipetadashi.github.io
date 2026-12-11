@@ -1678,6 +1678,14 @@ a { color: inherit; text-decoration: none; }
   color: var(--text-muted);
   font-size: 0.98rem;
 }
+.work-info p.work-result {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
 .work-info a {
   display: inline-block;
   margin-top: 16px;
