@@ -4,7 +4,8 @@
 // Nó de perfil (fixo, não é um case) ligado aos 4 nós de case por setas,
 // com a mesma mecânica de arraste/reescala de hero-flow.js. Clicar (ou
 // focar + Enter/Espaço) em um nó de case marca ele como ativo e atualiza
-// o painel de preview ao lado — imagem, categoria, descrição e o link
+// o painel de preview ao lado — imagem, categoria, descrição, resultado
+// confirmado (quando houver) e o link
 // real pro case, igual ao que já existe no .work-grid estático abaixo
 // (que continua sendo a navegação principal/acessível; esta seção some
 // em telas estreitas, ver @media em style.css).
@@ -46,16 +47,19 @@
           cat: 'UX Research · Formulários',
           title: 'Single Page Survey',
           desc: 'Como trocar formulários de feedback em múltiplas páginas por uma pesquisa em página única, mais rápida e intuitiva para o cliente responder.',
+          result: '<strong>−20%</strong> no tempo de execução completa de projetos Single Page em relação a projetos anteriores, após pesquisa de usabilidade e identificação de gargalos entre equipes.',
         },
         2: {
           cat: 'Design Systems · Conversacional',
           title: 'Design System',
           desc: 'Minha contribuição contínua para o Design System de experiências conversacionais da empresa — construído do zero com o time e usado no dia a dia.',
+          result: 'Resultados reportados do projeto: tempo médio de execução de <strong>7,4 h → 5,2 h</strong> e adoção pelos <strong>7 times</strong> que usam o Figma como referência.',
         },
         3: {
           cat: 'UX Writing · Conversacional',
           title: 'Time Brasil no WhatsApp',
           desc: 'UX Writing e engenharia de conversas para o chatbot oficial do COB e da Meta nos Jogos de Paris 2024.',
+          result: 'Resultados reportados do projeto: <strong>150 mil+</strong> usuários registrados e <strong>500 mil+</strong> interações no chatbot.',
         },
         4: {
           cat: 'Product Design · Automação conversacional',
@@ -71,16 +75,19 @@
           cat: 'UX Research · Forms',
           title: 'Single Page Survey',
           desc: "Turning a multi-page feedback form into a single-page survey that's faster and more intuitive for customers to fill out.",
+          result: '<strong>−20%</strong> in the end-to-end execution time of Single Page projects compared with previous projects, after usability research and identifying bottlenecks across teams.',
         },
         2: {
           cat: 'Design Systems · Conversational',
           title: 'Design System',
           desc: "My ongoing contribution to the company's Design System for conversational experiences — built from scratch with the team and used day to day.",
+          result: 'Project-reported results: average execution time from <strong>7.4 h → 5.2 h</strong>, adopted by all <strong>7 teams</strong> that use Figma as their reference.',
         },
         3: {
           cat: 'UX Writing · Conversational',
           title: 'Time Brasil on WhatsApp',
           desc: 'UX writing and conversation engineering for the official COB and Meta chatbot at the Paris 2024 Games.',
+          result: 'Project-reported results: <strong>150k+</strong> registered users and <strong>500k+</strong> chatbot interactions.',
         },
         4: {
           cat: 'Product Design · Conversational automation',
@@ -125,12 +132,21 @@
     desc.className = 'wflow-preview-desc';
     desc.textContent = c.desc;
 
+    // Mesma linha de resultado dos cards estáticos (.work-result); case sem
+    // dado confirmado (Workflow Builder) fica sem o bloco, de propósito.
+    let result = null;
+    if (c.result) {
+      result = document.createElement('p');
+      result.className = 'wflow-preview-result';
+      result.innerHTML = c.result;
+    }
+
     const link = document.createElement('a');
     link.className = 'wflow-preview-link';
     link.href = meta.href;
     link.textContent = copy().linkLabel;
 
-    el.append(thumb, cat, title, desc, link);
+    el.append(thumb, cat, title, desc, ...(result ? [result] : []), link);
   }
 
   function setActive(caseIdx, nodeEls) {
