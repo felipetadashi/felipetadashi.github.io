@@ -1940,6 +1940,15 @@ html.js .work-card.reveal.is-visible {
 .pillar-card p { margin-top: 8px; color: var(--text-muted); font-size: 0.9rem; }
 
 /* Disclaimer discreto abaixo dos selos / resultados, como nas referências do setor */
+.case-result {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 65ch;
+}
 .case-disclaimer {
   margin-top: 20px;
   font-family: var(--font-mono);
