@@ -1310,7 +1310,7 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid var(--border);
   background: var(--bg-elevated);
   position: relative;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
 }
 .about-photo img {
   width: 100%;
