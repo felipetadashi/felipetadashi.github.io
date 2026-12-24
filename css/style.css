@@ -1289,6 +1289,7 @@ a { color: inherit; text-decoration: none; }
 
 .about-photo-wrap {
   position: relative;
+  align-self: start;
 }
 .about-photo-wrap::before {
   content: "";
@@ -1309,11 +1310,12 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid var(--border);
   background: var(--bg-elevated);
   position: relative;
+  aspect-ratio: 3 / 4;
 }
 .about-photo img {
   width: 100%;
+  height: 100%;
   display: block;
-  aspect-ratio: 3 / 4;
   object-fit: contain;
   object-position: center;
 }
