@@ -1617,6 +1617,8 @@ a { color: inherit; text-decoration: none; }
   --lift: 0px;
   --card-tint: var(--accent);
   --card-tint-2: var(--accent-3);
+  /* Cor do texto colorido do card; por padrão é a mesma do gradiente. */
+  --card-tint-text: var(--card-tint);
   position: relative;
   min-width: 0;
   background:
@@ -1645,6 +1647,17 @@ a { color: inherit; text-decoration: none; }
 .work-card:nth-child(3) { --card-tint: var(--accent-2); --card-tint-2: var(--accent); }
 .work-card:nth-child(4) { --card-tint: var(--accent-3); --card-tint-2: var(--accent-2); }
 
+/* Contraste AA (≥ 4,5:1) do texto colorido dos cards sobre o fundo elevado.
+   O roxo decorativo fica em 4,2:1 no tema escuro; o verde e o rosa ficam em
+   3,2:1 e 3,6:1 no tema claro. Só o texto usa a variante com contraste —
+   o gradiente decorativo do card não muda. */
+.work-card:nth-child(1),
+.work-card:nth-child(2) { --card-tint-text: #9d8cff; }
+[data-theme="light"] .work-card:nth-child(1),
+[data-theme="light"] .work-card:nth-child(2) { --card-tint-text: var(--card-tint); }
+[data-theme="light"] .work-card:nth-child(3) { --card-tint-text: #0f6b52; }
+[data-theme="light"] .work-card:nth-child(4) { --card-tint-text: #a92c5e; }
+
 .work-thumb {
   width: 100%;
   /* 16:9 — bate exatamente com a proporção das capas desenhadas (2560x1440),
@@ -1672,7 +1685,7 @@ a { color: inherit; text-decoration: none; }
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--card-tint, var(--accent));
+  color: var(--card-tint-text, var(--card-tint, var(--accent)));
   margin-bottom: 12px;
 }
 .work-info h3 { font-size: 1.4rem; }
@@ -1694,7 +1707,7 @@ a { color: inherit; text-decoration: none; }
   margin-top: 16px;
   font-weight: 600;
   font-size: 0.95rem;
-  color: var(--card-tint, var(--accent));
+  color: var(--card-tint-text, var(--card-tint, var(--accent)));
   transition: transform 0.25s ease;
 }
 .work-info a:hover { transform: translateX(5px); }
